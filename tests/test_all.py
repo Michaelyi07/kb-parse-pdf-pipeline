@@ -169,15 +169,20 @@ def test_timeout_guard_raises_parse_error():
         _REGISTRY.pop("application/x-slow", None)
 
 
-def test_default_timeout_reads_environment_override(monkeypatch):
-    """PARSE_TIMEOUT_SECONDS overrides the 60 s default (env-only configuration)."""
-    from kb_parse import registry as registry_mod
-    monkeypatch.setenv("PARSE_TIMEOUT_SECONDS", "12.5")
-    importlib_reload = __import__("importlib").reload(registry_mod)
-    assert importlib_reload.DEFAULT_TIMEOUT_SECONDS == 12.5
-    monkeypatch.delenv("PARSE_TIMEOUT_SECONDS")
-    importlib_reload = __import__("importlib").reload(registry_mod)
-    assert importlib_reload.DEFAULT_TIMEOUT_SECONDS == 60.0
+def test_default_timeout_reads_environment_override():
+    """PARSE_TIMEOUT_SECONDS overrides the 60 s default (env-only configuration).
+    Verified in a fresh interpreter so the package registry stays untouched."""
+    import os as _os
+    import subprocess
+    import sys
+    src = str((ROOT / "src").resolve())
+    code = f"import sys; sys.path.insert(0, r'{src}'); from kb_parse import registry; print(registry.DEFAULT_TIMEOUT_SECONDS)"
+    env_with = dict(_os.environ, PARSE_TIMEOUT_SECONDS="12.5")
+    env_without = {k: v for k, v in _os.environ.items() if k != "PARSE_TIMEOUT_SECONDS"}
+    r1 = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, env=env_with, cwd=str(ROOT))
+    r2 = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, env=env_without, cwd=str(ROOT))
+    assert float(r1.stdout.strip()) == 12.5
+    assert float(r2.stdout.strip()) == 60.0
 
 
 def test_parser_crash_wrapped_as_parse_error():

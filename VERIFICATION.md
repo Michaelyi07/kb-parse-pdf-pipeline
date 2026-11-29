@@ -17,26 +17,28 @@ pymupdf 2.2, pydantic 2.14.4, pytest 9.2.0. No external services required.
 ```
 $ python -m pytest tests -v
 ============================= test session starts =============================
-platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- python
+rootdir: D:\WorkBuddyProjects\clawhunt\deliverables\1906_pdf_parser
 configfile: pytest.ini
-collected 14 items
+collecting ... collected 15 items
 
-tests/test_all.py::test_sample_report_matches_snapshot PASSED [  7%]
-tests/test_all.py::test_sample_policy_mixed_matches_snapshot PASSED [ 14%]
-tests/test_all.py::test_scanned_page_flagged_needs_ocr PASSED [ 21%]
-tests/test_all.py::test_report_restores_three_heading_levels PASSED [ 28%]
-tests/test_all.py::test_single_size_document_has_no_spurious_headings PASSED [ 35%]
-tests/test_all.py::test_registry_dispatch_and_mime_normalization PASSED [ 42%]
-tests/test_all.py::test_registry_unknown_mime_raises_parse_error PASSED [ 50%]
-tests/test_all.py::test_decorated_registration_uses_normalized_key PASSED [ 57%]
-tests/test_all.py::test_corrupt_pdf_raises_parse_error PASSED [ 64%]
-tests/test_all.py::test_encrypted_pdf_raises_parse_error PASSED [ 71%]
-tests/test_all.py::test_worker_loop_isolates_bad_tasks_and_continues PASSED [ 78%]
-tests/test_all.py::test_timeout_guard_raises_parse_error PASSED [ 85%]
-tests/test_all.py::test_parser_crash_wrapped_as_parse_error PASSED [ 92%]
-tests/test_all.py::test_block_level_bounds_and_defaults PASSED [100%]
+D:\WorkBuddyProjects\clawhunt\deliverables\1906_pdf_parser\tests\test_all.py::test_sample_report_matches_snapshot PASSED [  6%]
+D:\WorkBuddyProjects\clawhunt\deliverables\1906_pdf_parser\tests\test_all.py::test_sample_policy_mixed_matches_snapshot PASSED [ 13%]
+D:\WorkBuddyProjects\clawhunt\deliverables\1906_pdf_parser\tests\test_all.py::test_scanned_page_flagged_needs_ocr PASSED [ 20%]
+D:\WorkBuddyProjects\clawhunt\deliverables\1906_pdf_parser\tests\test_all.py::test_report_restores_three_heading_levels PASSED [ 26%]
+D:\WorkBuddyProjects\clawhunt\deliverables\1906_pdf_parser\tests\test_all.py::test_single_size_document_has_no_spurious_headings PASSED [ 33%]
+D:\WorkBuddyProjects\clawhunt\deliverables\1906_pdf_parser\tests\test_all.py::test_registry_dispatch_and_mime_normalization PASSED [ 40%]
+D:\WorkBuddyProjects\clawhunt\deliverables\1906_pdf_parser\tests\test_all.py::test_registry_unknown_mime_raises_parse_error PASSED [ 46%]
+D:\WorkBuddyProjects\clawhunt\deliverables\1906_pdf_parser\tests\test_all.py::test_decorated_registration_uses_normalized_key PASSED [ 53%]
+D:\WorkBuddyProjects\clawhunt\deliverables\1906_pdf_parser\tests\test_all.py::test_corrupt_pdf_raises_parse_error PASSED [ 60%]
+D:\WorkBuddyProjects\clawhunt\deliverables\1906_pdf_parser\tests\test_all.py::test_encrypted_pdf_raises_parse_error PASSED [ 66%]
+D:\WorkBuddyProjects\clawhunt\deliverables\1906_pdf_parser\tests\test_all.py::test_worker_loop_isolates_bad_tasks_and_continues PASSED [ 73%]
+D:\WorkBuddyProjects\clawhunt\deliverables\1906_pdf_parser\tests\test_all.py::test_timeout_guard_raises_parse_error PASSED [ 80%]
+D:\WorkBuddyProjects\clawhunt\deliverables\1906_pdf_parser\tests\test_all.py::test_default_timeout_reads_environment_override PASSED [ 86%]
+D:\WorkBuddyProjects\clawhunt\deliverables\1906_pdf_parser\tests\test_all.py::test_parser_crash_wrapped_as_parse_error PASSED [ 93%]
+D:\WorkBuddyProjects\clawhunt\deliverables\1906_pdf_parser\tests\test_all.py::test_block_level_bounds_and_defaults PASSED [100%]
 
-============================= 14 passed in 8.98s ==============================
+============================= 15 passed in 19.58s =============================
 ```
 
 (pythonpath = . src via pytest.ini; run from the repo root.)
