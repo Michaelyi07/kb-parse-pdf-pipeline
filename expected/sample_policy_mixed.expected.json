@@ -1,0 +1,146 @@
+{
+  "title": "Community Garden Policy",
+  "page_count": 3,
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Community Garden Policy",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1. Plot Allocation",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "Plots are granted for one growing season at a time.",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "Renewal requests open forty days before expiry.",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2. Water Usage",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "Hoses must be fitted with a shut-off nozzle.",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "Rain barrels are provided at every second row.",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "3. Compost Rules",
+      "page": 2,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "Only plant waste may enter the shared bins.",
+      "page": 2,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "Meat and dairy are collected separately.",
+      "page": 2,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "4. Tool Shed",
+      "page": 2,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "Return cleaned tools to the labelled shelves.",
+      "page": 2,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "Report broken equipment to the coordinator.",
+      "page": 2,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "ocr_text",
+      "level": null,
+      "text": "",
+      "page": 3,
+      "rows": null,
+      "meta": {
+        "needs_ocr": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+verification/_tmp_*
+verification/pytest_raw.txt

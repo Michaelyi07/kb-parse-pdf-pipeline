@@ -1,0 +1,337 @@
+{
+  "title": "Quarterly Operations Report Q3",
+  "page_count": 2,
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Quarterly Operations Report Q3",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1. Delivery Performance",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "Shipments grew steadily through the quarter.",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "Backlog was cleared two weeks ahead of plan.",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "1.1 Regional Breakdown",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "Region",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "Shipments",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "On-time",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "Returns",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "North",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "1240",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "96.4%",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "12",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "South",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "980",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "94.1%",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "21",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "East",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "1510",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "97.8%",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "9",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "West",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "760",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "92.5%",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "17",
+      "page": 1,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "table",
+      "level": null,
+      "text": "",
+      "page": 1,
+      "rows": [
+        [
+          "Region",
+          "Shipments",
+          "On-time"
+        ],
+        [
+          "North",
+          "1240",
+          "96.4%"
+        ],
+        [
+          "South",
+          "980",
+          "94.1%"
+        ],
+        [
+          "East",
+          "1510",
+          "97.8%"
+        ]
+      ],
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2. Cost Structure",
+      "page": 2,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "Fulfilment cost per order fell by 4 percent.",
+      "page": 2,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "Packaging accounted for most of the saving.",
+      "page": 2,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "2.1 Outlook",
+      "page": 2,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "level": null,
+      "text": "Q4 volume is forecast to rise by one fifth.",
+      "page": 2,
+      "rows": null,
+      "meta": {
+        "needs_ocr": false
+      }
+    }
+  ]
+}
