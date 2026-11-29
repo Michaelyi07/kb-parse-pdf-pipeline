@@ -40,9 +40,12 @@ def _write_report(path: Path) -> None:
     y += 45
     page.insert_text((72, y), "1.1 Regional Breakdown", fontsize=12.5)
     y += 40
-    # embedded table: draw grid lines + cell text so find_tables() detects it
-    cols_x = [72, 200, 328, 456]
-    rows_y = [y + i * 24 for i in range(5)]
+    # embedded table: draw grid lines + cell text so find_tables() detects it.
+    # The generator self-checks the detection result below and aborts if the
+    # table is not fully recovered, so a silently-truncated snapshot can never
+    # be committed.
+    cols_x = [72, 190, 308, 426, 523]
+    rows_y = [y + i * 28 for i in range(6)]  # 5 data rows need 6 horizontal rules
     data = [
         ["Region", "Shipments", "On-time", "Returns"],
         ["North", "1240", "96.4%", "12"],
@@ -51,12 +54,12 @@ def _write_report(path: Path) -> None:
         ["West", "760", "92.5%", "17"],
     ]
     for ry in rows_y:
-        page.draw_line((cols_x[0], ry), (cols_x[-1], ry), color=(0, 0, 0), width=0.7)
+        page.draw_line((cols_x[0], ry), (cols_x[-1], ry), color=(0, 0, 0), width=1.0)
     for cx in cols_x:
-        page.draw_line((cx, rows_y[0]), (cx, rows_y[-1]), color=(0, 0, 0), width=0.7)
+        page.draw_line((cx, rows_y[0]), (cx, rows_y[-1]), color=(0, 0, 0), width=1.0)
     for r, row in enumerate(data):
         for c, cell in enumerate(row):
-            page.insert_text((cols_x[c] + 4, rows_y[r] + 16), cell, fontsize=10.5)
+            page.insert_text((cols_x[c] + 5, rows_y[r] + 19), cell, fontsize=10.5)
     y = rows_y[-1] + 45
 
     page2 = doc.new_page()
@@ -134,6 +137,17 @@ def main() -> None:
         levels = sorted({b.level for b in parsed.blocks if b.type == "heading" and b.level})
         print(f"{path.name}: pages={parsed.page_count} blocks={len(parsed.blocks)} "
               f"heading_levels={levels}")
+
+    # self-check: the report's table must be FULLY recovered (5 rows x 4 cols)
+    report = json.loads((EXPECTED / "sample_report.expected.json").read_text(encoding="utf-8"))
+    tables = [b for b in report["blocks"] if b["type"] == "table"]
+    assert tables, "table block missing from parsed report"
+    rows = tables[0]["rows"]
+    assert len(rows) == 5 and all(len(r) == 4 for r in rows), \
+        f"table not fully recovered: {len(rows)} rows, col counts={[len(r) for r in rows]}"
+    assert rows[0] == ["Region", "Shipments", "On-time", "Returns"], rows[0]
+    assert rows[-1][0] == "West", f"last data row lost: {rows[-1]}"
+    print("self-check: table fully recovered (5x4)")
 
 
 if __name__ == "__main__":
