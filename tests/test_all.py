@@ -169,6 +169,17 @@ def test_timeout_guard_raises_parse_error():
         _REGISTRY.pop("application/x-slow", None)
 
 
+def test_default_timeout_reads_environment_override(monkeypatch):
+    """PARSE_TIMEOUT_SECONDS overrides the 60 s default (env-only configuration)."""
+    from kb_parse import registry as registry_mod
+    monkeypatch.setenv("PARSE_TIMEOUT_SECONDS", "12.5")
+    importlib_reload = __import__("importlib").reload(registry_mod)
+    assert importlib_reload.DEFAULT_TIMEOUT_SECONDS == 12.5
+    monkeypatch.delenv("PARSE_TIMEOUT_SECONDS")
+    importlib_reload = __import__("importlib").reload(registry_mod)
+    assert importlib_reload.DEFAULT_TIMEOUT_SECONDS == 60.0
+
+
 def test_parser_crash_wrapped_as_parse_error():
     @register_parser("application/x-boom")
     def _boom(b: bytes) -> ParsedDocument:

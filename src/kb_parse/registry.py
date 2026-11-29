@@ -8,12 +8,16 @@ converts a timeout into ``ParseError`` as well.
 """
 from __future__ import annotations
 
+import os
 import threading
 from typing import Callable
 
 from .model import ParsedDocument
 
-DEFAULT_TIMEOUT_SECONDS = 60.0
+# Default per the work-order spec ("timeout (default 60 seconds)"); a
+# PARSE_TIMEOUT_SECONDS environment variable overrides it - configuration is
+# read from environment variables only.
+DEFAULT_TIMEOUT_SECONDS = float(os.environ.get("PARSE_TIMEOUT_SECONDS", "60"))
 
 ParseFn = Callable[[bytes], ParsedDocument]
 _REGISTRY: dict[str, ParseFn] = {}
