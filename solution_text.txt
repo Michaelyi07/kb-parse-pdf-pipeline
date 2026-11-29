@@ -54,4 +54,4 @@ sample_policy_mixed.pdf: pages=3 blocks=14 heading_levels=[1, 2]
 self-check: table fully recovered (5x4)
 ```
 
-Reproducible locally: `pip install -r requirements.txt`, then `python -m pytest tests -v` from the repo root.
+Reproducible locally: pip install -r requirements.txt, then run python -m pytest tests -v from the repo root.

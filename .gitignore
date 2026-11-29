@@ -4,3 +4,4 @@ __pycache__/
 .pytest_cache/
 verification/_tmp_*
 verification/pytest_raw.txt
+evidence/
