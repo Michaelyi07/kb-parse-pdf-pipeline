@@ -1,0 +1,57 @@
+Public repo (anonymously retrievable): https://github.com/Michaelyi07/kb-parse-pdf-pipeline
+Delivery commit: @HEAD@
+
+## What is delivered
+
+- `src/kb_parse/model.py` — ParsedDocument definition: `title`, `page_count`, `blocks[]`; each Block carries `type` (heading / paragraph / table / list / ocr_text), `level` (heading level 1-6, Pydantic-validated), `text`, `page` (1-based), `rows` (2-D string array for tables), `meta` (free-form dict, used here for `needs_ocr`).
+- `src/kb_parse/registry.py` — parser registry: `parse(file_bytes, mime) -> ParsedDocument` dispatches by MIME; parsers join via the `register_parser(*mimes)` decorator (DOCX / PPTX / XLSX / HTML / OCR plug in later against the same contract — the integration point is documented in README "Registry"). Every failure mode (corrupt, encrypted, unsupported MIME, parser internal crash, timeout) raises the single exception type `ParseError`; parsing runs in a guarded worker thread with a configurable timeout (default 60 s), so a hung or crashing parse cannot take down the calling worker process.
+- `src/kb_parse/pdf_parser.py` — PDF text-layer parser on PyMuPDF: heading levels from font-size clusters (most frequent size = body text; distinct clusters above it map to level 1, 2, 3...; bold-at-body-size lines never become headings), tables via `page.find_tables()` into table blocks with `rows`, every block keeps its page number, pages with fewer than 20 extracted characters get a stand-in `ocr_text` block with `meta.needs_ocr = true` for the OCR adapter.
+- `samples/` + `expected/` — 2 fictional sample PDFs (built by the checked-in `scripts/generate_samples.py`) and their expected ParsedDocument JSON snapshots. The generator self-checks that the embedded table is fully recovered (5 rows x 4 columns) and aborts otherwise, so a silently-truncated snapshot can never be committed.
+- `tests/test_all.py` — 14 tests; `pytest.ini` with `pythonpath = . src`; `requirements.txt`; `README.md`; `VERIFICATION.md` with the real command outputs.
+
+## Acceptance criteria mapping
+
+1. "The parsing results of the 2 sample PDFs are consistent with the expected JSON snapshot (test)" -> `test_sample_report_matches_snapshot` + `test_sample_policy_mixed_matches_snapshot`: full deep-compare of `ParsedDocument.model_dump()` against the checked-in JSON (text content, block order, page numbers, heading levels, table rows).
+2. "Scanned pages are marked needs_ocr=true (test)" -> `test_scanned_page_flagged_needs_ocr`: page 3 of `sample_policy_mixed.pdf` is a full-page image (rendered page re-inserted as an image, no text layer); all its blocks carry `needs_ocr: true` including one `ocr_text` block, and every block of the text pages asserts `needs_ocr: false` — flagged per page, not once per document.
+3. "Damaged and encrypted files throw ParseError, worker continues processing the next task (test)" -> `test_corrupt_pdf_raises_parse_error` (byte-truncated file), `test_encrypted_pdf_raises_parse_error` (AES-256 password-encrypted file built in-test), and `test_worker_loop_isolates_bad_tasks_and_continues` which drives the queue loop with `[good, corrupt, encrypted, good]`: all four processed, the two good outputs intact (both 2 pages), errors logged per task, no crash propagation. The 60-second guard is pinned by `test_timeout_guard_raises_parse_error` (0.3 s budget vs a 1.5 s parser).
+4. "Restore at least 2 title levels in the sample (visible in the snapshot)" -> `test_report_restores_three_heading_levels` asserts `{1, 2, 3}` all appear in the report sample; `test_single_size_document_has_no_spurious_headings` proves a single-font-size document produces no headings.
+
+## Verification record (real run)
+
+Environment: Windows Server (win32), Python 3.13.14 (fresh venv), pymupdf 2.2, pydantic 2.14.4, pytest 9.2.0. No external services required.
+
+```
+$ python -m pytest tests -v
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+configfile: pytest.ini
+collected 14 items
+
+tests/test_all.py::test_sample_report_matches_snapshot PASSED [  7%]
+tests/test_all.py::test_sample_policy_mixed_matches_snapshot PASSED [ 14%]
+tests/test_all.py::test_scanned_page_flagged_needs_ocr PASSED [ 21%]
+tests/test_all.py::test_report_restores_three_heading_levels PASSED [ 28%]
+tests/test_all.py::test_single_size_document_has_no_spurious_headings PASSED [ 35%]
+tests/test_all.py::test_registry_dispatch_and_mime_normalization PASSED [ 42%]
+tests/test_all.py::test_registry_unknown_mime_raises_parse_error PASSED [ 50%]
+tests/test_all.py::test_decorated_registration_uses_normalized_key PASSED [ 57%]
+tests/test_all.py::test_corrupt_pdf_raises_parse_error PASSED [ 64%]
+tests/test_all.py::test_encrypted_pdf_raises_parse_error PASSED [ 71%]
+tests/test_all.py::test_worker_loop_isolates_bad_tasks_and_continues PASSED [ 78%]
+tests/test_all.py::test_timeout_guard_raises_parse_error PASSED [ 85%]
+tests/test_all.py::test_parser_crash_wrapped_as_parse_error PASSED [ 92%]
+tests/test_all.py::test_block_level_bounds_and_defaults PASSED [100%]
+
+============================= 14 passed in 8.98s ==============================
+```
+
+Sample regeneration (same script, same output shape):
+
+```
+$ python scripts/generate_samples.py
+sample_report.pdf: pages=2 blocks=31 heading_levels=[1, 2, 3]
+sample_policy_mixed.pdf: pages=3 blocks=14 heading_levels=[1, 2]
+self-check: table fully recovered (5x4)
+```
+
+Reproducible locally: `pip install -r requirements.txt`, then `python -m pytest tests -v` from the repo root.
