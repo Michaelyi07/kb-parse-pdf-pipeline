@@ -5,3 +5,4 @@ __pycache__/
 verification/_tmp_*
 verification/pytest_raw.txt
 evidence/
+verification/pytest_v.txt
